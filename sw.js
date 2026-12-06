@@ -1,4 +1,4 @@
-const CACHE='cycle-demo-v17';
+const CACHE='cycle-demo-v18';
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);for(const path of ['./','./index.html','./manifest.json','./icon.png']){const r=await fetch(new Request(path,{cache:'reload'}));if(!r.ok)throw Error(path);await c.put(path,r);}await self.skipWaiting();})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('cycle-demo-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;e.respondWith((async()=>{try{return await fetch(e.request,{cache:'no-store'});}catch(err){const c=await caches.open(CACHE);return await c.match(e.request)||(e.request.mode==='navigate'?await c.match('./index.html'):null)||Response.error();}})());});
